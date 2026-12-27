@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101714">
+<title>My KTV · 个人歌单</title>
+<style>
+:root{--bg:#101714;--panel:#19221e;--panel2:#202c26;--line:#304038;--text:#edf5ef;--muted:#9aada1;--green:#a8e6bd;--green2:#65c98b;--red:#ff9d9d;--yellow:#f1d58b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#17231c 0%,#101714 42%,#111916 100%);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:var(--green);color:#14231a;display:grid;place-items:center;font-size:22px;font-weight:900}.brand h1{font-size:20px;letter-spacing:.4px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.5px}.top-actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 13px;font-weight:600}.btn.primary{background:var(--green);color:#14231a;border-color:var(--green)}.btn.ghost{background:transparent}.btn.danger{color:var(--red)}.btn.small{padding:6px 9px;font-size:13px}.tabs{display:flex;gap:7px;padding:5px;background:#141d18;border:1px solid var(--line);border-radius:15px;margin-bottom:20px;overflow:auto}.tab{flex:1;min-width:max-content;border:0;background:transparent;color:var(--muted);padding:11px 13px;border-radius:10px;font-weight:650}.tab.active{background:var(--panel2);color:var(--green)}.tab span{margin-right:6px}.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 16px}.section-head h2{margin:0;font-size:23px}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.stat{background:var(--panel);border:1px solid var(--line);padding:9px 12px;border-radius:12px;color:var(--muted);font-size:12px}.stat b{color:var(--text);font-size:16px;margin-right:4px}.toolbar{display:grid;grid-template-columns:1fr 150px 150px;gap:8px;margin-bottom:13px}.field{width:100%;background:#111a15;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field:focus{border-color:var(--green2)}.song-list,.playlist,.history-list{display:grid;gap:9px}.song{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;gap:12px;align-items:center}.song-main{min-width:0;flex:1}.song-title{font-weight:700;font-size:15px;overflow-wrap:anywhere}.song-meta{font-size:12px;color:var(--muted);margin-top:3px}.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.tag{font-size:10px;color:#c3d5c9;border:1px solid #3a4d41;border-radius:20px;padding:2px 7px}.tag.good{color:var(--green);border-color:#477456}.tag.warn{color:var(--yellow);border-color:#655a38}.song-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#202c26;color:var(--text);font-size:15px}.icon-btn.on{color:var(--yellow)}.empty{padding:35px 16px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px}.empty strong{display:block;color:var(--text);margin-bottom:5px}.filters{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.filters label{font-size:12px;color:var(--muted)}.playlist-item{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px}.num{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:var(--panel2);color:var(--green);font-weight:800;font-size:12px;flex-shrink:0}.playlist-item.done{opacity:.62}.playlist-item.done .song-title{text-decoration:line-through}.playlist-item .song-main{flex:1;min-width:0}.move{display:flex;gap:4px}.move .icon-btn{width:30px;height:30px}.pill{font-size:11px;color:var(--green);background:#21392b;border-radius:20px;padding:4px 8px;white-space:nowrap}.session-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;background:#1c3024;border:1px solid #385a43;border-radius:14px;margin-bottom:13px}.session-bar strong{font-size:14px}.session-bar small{display:block;color:#b0c8b7;font-size:11px}.recommend-box{background:linear-gradient(135deg,#20392a,#1a2921);border:1px solid #3d654a;border-radius:17px;padding:18px;margin-bottom:15px}.recommend-box h3{margin:0 0 5px}.recommend-box p{margin:0;color:#b6cdbd;font-size:13px}.recommend-result{margin-top:15px;padding:13px;background:#14231a;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.history-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.history-card h3{margin:0;font-size:15px}.history-card p{margin:3px 0 10px;color:var(--muted);font-size:12px}.history-songs{display:flex;flex-wrap:wrap;gap:6px}.history-songs span{font-size:12px;background:var(--panel2);padding:5px 8px;border-radius:8px}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.open{display:flex}.dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:#1a241f;border:1px solid var(--line);border-radius:20px;padding:18px}.dialog h2{margin:0 0 15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-row{display:grid;gap:5px}.form-row.full{grid-column:1/-1}.form-row label{font-size:12px;color:var(--muted)}textarea.field{min-height:70px;resize:vertical}.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.footnote{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#e1f6e8;color:#14231a;padding:10px 16px;border-radius:30px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:9}.toast.show{opacity:1}.mobile-add{display:none}
+@media(max-width:650px){.app{padding:17px 13px 95px}.top{align-items:flex-start}.top-actions .btn{padding:8px 9px;font-size:12px}.brand h1{font-size:18px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.section-head h2{font-size:21px}.song{align-items:flex-start}.song-actions{max-width:90px}.song-actions .text-action{font-size:11px;padding:6px}.form-grid{grid-template-columns:1fr 1fr}.modal{padding:0;align-items:flex-end}.dialog{border-radius:20px 20px 0 0;padding:20px 16px max(20px,env(safe-area-inset-bottom))}.mobile-add{display:block;position:fixed;right:17px;bottom:18px;z-index:3;border:0;border-radius:30px;background:var(--green);color:#14231a;font-weight:800;padding:14px 18px;box-shadow:0 5px 22px #0007}.filters{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">♫</div><div><h1>MY KTV</h1><p>YOUR PERSONAL SONGBOOK</p></div></div>
+ <div class="top-actions"><button class="btn ghost" id="exportBtn">导出备份</button><button class="btn ghost" id="importBtn">导入</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="library"><span>▤</span>歌曲库</button>
+ <button class="tab" data-tab="tonight"><span>♫</span>今晚歌单 <b id="queueCount">0</b></button>
+ <button class="tab" data-tab="history"><span>◷</span>演唱记录</button>
+ <button class="tab" data-tab="recommend"><span>✦</span>推荐</button>
+</nav>
+<section class="view active" id="library">
+ <div class="section-head"><div><h2>我的歌曲库</h2><p class="sub">收集喜欢的歌，下一次 KTV 不用临时想歌。</p></div><button class="btn primary" id="addSongBtn">＋ 新增歌曲</button></div>
+ <div class="stats"><div class="stat"><b id="songCount">0</b>首歌曲</div><div class="stat"><b id="favCount">0</b>首收藏</div></div>
+ <div class="toolbar"><input class="field" id="search" placeholder="搜索歌名或歌手…"><select class="field" id="langFilter"><option value="">全部语言</option><option>中文</option><option>粤语</option><option>日语</option><option>英语</option><option>韩语</option><option>其他</option></select><select class="field" id="genreFilter"><option value="">全部风格</option><option>流行</option><option>摇滚</option><option>抒情</option><option>动漫</option><option>民谣</option><option>其他</option></select></div>
+ <div class="filters"><label><input type="checkbox" id="favOnly"> 只看收藏</label><label>场所筛选　<select class="field" id="ktvFilter" style="display:inline-block;width:auto;padding:6px 9px"><option value="">全部</option><option value="aktv">AKTV 有</option><option value="bktv">BKTV 有</option></select></label></div>
+ <div class="song-list" id="songList"></div>
+</section>
+<section class="view" id="tonight">
+ <div class="section-head"><div><h2>今晚唱什么</h2><p class="sub">计划顺序和实际唱歌顺序分别记录。</p></div><button class="btn primary" id="quickAddBtn">＋ 临时加歌</button></div>
+ <div class="session-bar"><div><strong>本次 KTV Session</strong><small id="sessionInfo">尚未开始演唱</small></div><button class="btn small" id="finishSessionBtn">结束并保存</button></div>
+ <div class="stats"><div class="stat"><b id="plannedCount">0</b>首计划</div><div class="stat"><b id="sungCount">0</b>首已唱</div></div>
+ <div class="playlist" id="playlist"></div>
+ <p class="footnote">点「已唱」会按点击顺序记录实际演唱顺序，不会按照计划顺序自动生成历史。</p>
+</section>
+<section class="view" id="history">
+ <div class="section-head"><div><h2>演唱记录</h2><p class="sub">每次 KTV 都是一场独立记录。</p></div></div>
+ <div class="history-list" id="historyList"></div>
+</section>
+<section class="view" id="recommend">
+ <div class="section-head"><div><h2>下一首唱什么</h2><p class="sub">先从随机和收藏推荐开始，积累记录后再做衔接分析。</p></div></div>
+ <div class="recommend-box"><h3>🎲 随机推荐</h3><p>从歌曲库中随机挑选一首还没加入今晚歌单的歌曲。</p><div class="recommend-result" id="randomResult"><span style="color:var(--muted)">点击按钮抽一首歌</span></div><button class="btn primary" id="randomBtn" style="margin-top:12px">随机抽歌</button></div>
+ <div class="recommend-box"><h3>♥ 收藏歌曲</h3><p>从你标记喜欢的歌曲中挑选。</p><div class="recommend-result" id="favResult"><span style="color:var(--muted)">点击按钮推荐收藏歌曲</span></div><button class="btn primary" id="favRecommendBtn" style="margin-top:12px">推荐一首收藏</button></div>
+ <p class="footnote">目前推荐不代表统计规律。未来有足够的真实演唱记录后，再计算「唱完 A 后接 B」的频率。</p>
+</section>
+</div>
+<button class="mobile-add" id="mobileAdd" style="display:none">＋ 新增歌曲</button>
+<div class="modal" id="songModal"><div class="dialog">
+ <h2 id="modalTitle">新增歌曲</h2>
+ <form id="songForm"><input id="songId" type="hidden">
+ <div class="form-grid">
+  <div class="form-row full"><label for="title">歌名 *</label><input class="field" id="title" required placeholder="歌曲名称"></div>
+  <div class="form-row full"><label for="artist">歌手 *</label><input class="field" id="artist" required placeholder="歌手 / 组合"></div>
+  <div class="form-row"><label for="language">语言</label><select class="field" id="language"><option value="">未填写</option><option>中文</option><option>粤语</option><option>日语</option><option>英语</option><option>韩语</option><option>其他</option></select></div>
+  <div class="form-row"><label for="genre">风格 / 分类</label><select class="field" id="genre"><option value="">未填写</option><option>流行</option><option>摇滚</option><option>抒情</option><option>动漫</option><option>民谣</option><option>其他</option></select></div>
+  <div class="form-row"><label for="aktv">AKTV</label><select class="field" id="aktv"><option value="unknown">未确认</option><option value="yes">有</option><option value="no">没有</option></select></div>
+  <div class="form-row"><label for="bktv">BKTV</label><select class="field" id="bktv"><option value="unknown">未确认</option><option value="yes">有</option><option value="no">没有</option></select></div>
+  <div class="form-row"><label for="bili">Bilibili 视频</label><select class="field" id="bili"><option value="unknown">未确认</option><option value="yes">有</option><option value="no">没有</option></select></div>
+  <div class="form-row"><label for="biliUrl">Bilibili 链接</label><input class="field" id="biliUrl" type="url" placeholder="https://…"></div>
+  <div class="form-row full"><label for="notes">备注</label><textarea class="field" id="notes" placeholder="音调、版本、点歌编号等…"></textarea></div>
+  <label class="checkline form-row full"><input type="checkbox" id="favorite"> ♥ 收藏这首歌</label>
+ </div><div class="modal-actions"><button type="button" class="btn" id="cancelModal">取消</button><button type="submit" class="btn primary">保存歌曲</button></div></form>
+</div></div>
+<div class="modal" id="quickModal"><div class="dialog">
+ <h2>临时添加到今晚歌单</h2><form id="quickForm"><div class="form-grid">
+ <div class="form-row full"><label>歌名 *</label><input class="field" id="quickTitle" required></div>
+ <div class="form-row full"><label>歌手</label><input class="field" id="quickArtist" placeholder="可以留空"></div>
+ </div><div class="modal-actions"><button type="button" class="btn" id="cancelQuick">取消</button><button class="btn primary">加入今晚歌单</button></div></form>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='myKtvData_v1';
+const blank=()=>({songs:[],queue:[],session:{id:uid(),startedAt:new Date().toISOString(),actual:[]},history:[]});
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.songs)&&Array.isArray(x.queue)&&Array.isArray(x.history))return {...blank(),...x,session:x.session||blank().session}}catch(e){}return blank()}
+let db=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+function status(v){return v==='yes'?'有':v==='no'?'没有':'未确认'}
+function songById(id){return db.songs.find(s=>s.id===id)}
+function snap(s){return {title:s.title,artist:s.artist||'',language:s.language||'',genre:s.genre||''}}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===tab));document.getElementById('mobileAdd').style.display=tab==='library'?'block':'none'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+function addSongToQueue(song){if(db.queue.some(q=>q.songId===song.id)){toast('这首歌已经在今晚歌单里');return}db.queue.push({id:uid(),songId:song.id,snapshot:snap(song),done:false});save();toast('已加入今晚歌单')}
+function renderLibrary(){
+ const q=document.getElementById('search').value.toLowerCase().trim(),lang=document.getElementById('langFilter').value,genre=document.getElementById('genreFilter').value,only=document.getElementById('favOnly').checked,venue=document.getElementById('ktvFilter').value;
+ let songs=db.songs.filter(s=>(!q||(s.title+' '+s.artist).toLowerCase().includes(q))&&(!lang||s.language===lang)&&(!genre||s.genre===genre)&&(!only||s.favorite)&&(!venue||s.ktv?.[venue]==='yes'));
+ document.getElementById('songCount').textContent=db.songs.length;document.getElementById('favCount').textContent=db.songs.filter(s=>s.favorite).length;
+ document.getElementById('songList').innerHTML=songs.length?songs.map(s=>`<article class="song"><div class="song-main"><div class="song-title">${esc(s.title)} ${s.favorite?'♥':''}</div><div class="song-meta">${esc(s.artist)}${s.language?' · '+esc(s.language):''}${s.genre?' · '+esc(s.genre):''}</div><div class="tags"><span class="tag ${s.ktv?.aktv==='yes'?'good':''}">AKTV ${status(s.ktv?.aktv)}</span><span class="tag ${s.ktv?.bktv==='yes'?'good':''}">BKTV ${status(s.ktv?.bktv)}</span><span class="tag ${s.bili==='yes'?'good':''}">B站 ${status(s.bili)}</span>${s.biliUrl?'<a class="tag" target="_blank" rel="noopener" href="'+esc(s.biliUrl)+'">视频链接 ↗</a>':''}</div>${s.notes?'<div class="song-meta">备注：'+esc(s.notes)+'</div>':''}</div><div class="song-actions"><button class="icon-btn ${s.favorite?'on':''}" title="收藏" onclick="toggleFav('${s.id}')">♥</button><button class="icon-btn" title="加入今晚" onclick="queueSong('${s.id}')">＋</button><button class="icon-btn" title="编辑" onclick="editSong('${s.id}')">✎</button><button class="icon-btn" title="删除" onclick="deleteSong('${s.id}')">×</button></div></article>`).join(''):'<div class="empty"><strong>还没有找到歌曲</strong>试试换个关键词，或者新增一首歌。</div>';
+}
+function renderQueue(){
+ document.getElementById('queueCount').textContent=db.queue.length;document.getElementById('plannedCount').textContent=db.queue.length;document.getElementById('sungCount').textContent=db.session.actual.length;
+ document.getElementById('sessionInfo').textContent='已记录 '+db.session.actual.length+' 首实际演唱 · '+new Date(db.session.startedAt).toLocaleString();
+ document.getElementById('playlist').innerHTML=db.queue.length?db.queue.map((q,i)=>{let s=songById(q.songId)||q.snapshot;return `<div class="playlist-item ${q.done?'done':''}"><div class="num">${i+1}</div><div class="song-main"><div class="song-title">${esc(s.title)}</div><div class="song-meta">${esc(s.artist||'歌手未填写')} ${q.done?'<span class="pill">已唱 · 实际第 '+q.actualNo+' 首</span>':''}</div></div><div class="song-actions"><button class="btn small ${q.done?'':'primary'} text-action" onclick="markSung('${q.id}')">${q.done?'已唱 ✓':'标记已唱'}</button><div class="move"><button class="icon-btn" onclick="moveQueue('${q.id}',-1)" title="上移">↑</button><button class="icon-btn" onclick="moveQueue('${q.id}',1)" title="下移">↓</button><button class="icon-btn" onclick="removeQueue('${q.id}')" title="移除">×</button></div></div></div>`}).join(''):'<div class="empty"><strong>今晚歌单还是空的</strong>从歌曲库加入歌曲，或者直接临时添加。</div>';
+}
+function renderHistory(){document.getElementById('historyList').innerHTML=db.history.length?[...db.history].reverse().map(h=>`<article class="history-card"><h3>🎤 KTV Session</h3><p>${new Date(h.endedAt||h.startedAt).toLocaleString()} · 实际唱了 ${h.actual.length} 首 · 计划 ${h.plannedCount} 首</p><div class="history-songs">${h.actual.length?h.actual.map((s,i)=>`<span>${i+1}. ${esc(s.title)}${s.artist?' · '+esc(s.artist):''}</span>`).join(''):'<span>本次没有标记已唱的歌曲</span>'}</div></article>`).join(''):'<div class="empty"><strong>还没有演唱历史</strong>今晚唱完并结束 Session 后，记录会保存在这里。</div>'}
+function render(){renderLibrary();renderQueue();renderHistory()}
+function editSong(id){const s=songById(id);if(!s)return;document.getElementById('modalTitle').textContent='编辑歌曲';document.getElementById('songId').value=s.id;['title','artist','language','genre','bili','biliUrl','notes'].forEach(k=>document.getElementById(k).value=s[k]||'');document.getElementById('aktv').value=s.ktv?.aktv||'unknown';document.getElementById('bktv').value=s.ktv?.bktv||'unknown';document.getElementById('favorite').checked=!!s.favorite;openModal('songModal')}
+function newSong(){document.getElementById('songForm').reset();document.getElementById('songId').value='';document.getElementById('modalTitle').textContent='新增歌曲';openModal('songModal')}
+document.getElementById('addSongBtn').onclick=newSong;document.getElementById('mobileAdd').onclick=newSong;
+document.getElementById('cancelModal').onclick=()=>closeModal('songModal');
+document.getElementById('songForm').onsubmit=e=>{e.preventDefault();let id=document.getElementById('songId').value;let old=songById(id);let s={id:id||uid(),title:document.getElementById('title').value.trim(),artist:document.getElementById('artist').value.trim(),language:document.getElementById('language').value,genre:document.getElementById('genre').value,ktv:{aktv:document.getElementById('aktv').value,bktv:document.getElementById('bktv').value},bili:document.getElementById('bili').value,biliUrl:document.getElementById('biliUrl').value.trim(),notes:document.getElementById('notes').value.trim(),favorite:document.getElementById('favorite').checked,createdAt:old?.createdAt||new Date().toISOString()};if(old)db.songs[db.songs.findIndex(x=>x.id===id)]=s;else db.songs.push(s);closeModal('songModal');save();toast(old?'歌曲已更新':'歌曲已添加')};
+function toggleFav(id){let s=songById(id);s.favorite=!s.favorite;save()}
+function queueSong(id){let s=songById(id);if(s)addSongToQueue(s)}
+function deleteSong(id){let s=songById(id);if(!s||!confirm('确定删除「'+s.title+'」？已加入歌单的项目和历史记录不会被抹掉。'))return;db.songs=db.songs.filter(x=>x.id!==id);save();toast('歌曲已删除')}
+function moveQueue(id,dir){let i=db.queue.findIndex(q=>q.id===id),j=i+dir;if(j<0||j>=db.queue.length)return;[db.queue[i],db.queue[j]]=[db.queue[j],db.queue[i]];save()}
+function removeQueue(id){db.queue=db.queue.filter(q=>q.id!==id);save()}
+function markSung(id){let q=db.queue.find(x=>x.id===id);if(!q||q.done)return;q.done=true;q.actualNo=db.session.actual.length+1;let s=songById(q.songId)||q.snapshot;db.session.actual.push({...snap(s),songId:q.songId||null,queueItemId:q.id,sungAt:new Date().toISOString()});save();toast('已记录实际演唱顺序')}
+document.getElementById('quickAddBtn').onclick=()=>{document.getElementById('quickForm').reset();openModal('quickModal')};
+document.getElementById('cancelQuick').onclick=()=>closeModal('quickModal');
+document.getElementById('quickForm').onsubmit=e=>{e.preventDefault();let s={id:uid(),title:document.getElementById('quickTitle').value.trim(),artist:document.getElementById('quickArtist').value.trim()};db.queue.push({id:uid(),songId:null,snapshot:s,done:false});closeModal('quickModal');save();toast('已加入今晚歌单')};
+document.getElementById('finishSessionBtn').onclick=()=>{if(!confirm('结束本次 KTV 并保存 '+db.session.actual.length+' 首实际演唱记录？未标记已唱的歌曲不会进入历史。'))return;db.history.push({...db.session,endedAt:new Date().toISOString(),plannedCount:db.queue.length,actual:db.session.actual.map(x=>({...x}))});db.queue=[];db.session={id:uid(),startedAt:new Date().toISOString(),actual:[]};save();switchTab('history');toast('本次演唱记录已保存')};
+['search','langFilter','genreFilter','favOnly','ktvFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderLibrary));
+function recommend(fav){let inQueue=new Set(db.queue.map(q=>q.songId).filter(Boolean));let choices=db.songs.filter(s=>(!fav||s.favorite)&&!inQueue.has(s.id));if(!choices.length){toast(fav?'没有可推荐的未加入歌单的收藏歌曲':'没有可推荐的未加入歌单歌曲');return null}return choices[Math.floor(Math.random()*choices.length)]}
+function showRec(target,s){document.getElementById(target).innerHTML=s?`<div><div class="song-title">${esc(s.title)}</div><div class="song-meta">${esc(s.artist)}</div></div><button class="btn primary small" onclick="queueSong('${s.id}')">加入歌单</button>`:'<span style="color:var(--muted)">暂无推荐</span>'}
+document.getElementById('randomBtn').onclick=()=>showRec('randomResult',recommend(false));
+document.getElementById('favRecommendBtn').onclick=()=>showRec('favResult',recommend(true));
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString(),app:'My KTV'},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-ktv-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('备份文件已导出')};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.songs)||!Array.isArray(x.queue)||!Array.isArray(x.history))throw Error('格式不正确');if(!confirm('导入将替换当前设备上的歌曲库、今晚歌单和历史记录。建议先导出备份。继续吗？'))return;db={...blank(),...x};if(!db.session)db.session=blank().session;save();toast('数据导入成功')}catch(err){alert('导入失败：文件不是有效的 My KTV 备份。')}finally{e.target.value=''}};
+render();switchTab('library');
+</script>
+</body></html>
